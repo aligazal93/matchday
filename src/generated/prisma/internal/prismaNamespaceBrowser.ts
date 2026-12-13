@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Player: 'Player',
+  PlayerReview: 'PlayerReview',
   Team: 'Team',
   Captain: 'Captain',
   Match: 'Match',
@@ -120,6 +121,19 @@ export const PlayerScalarFieldEnum = {
 } as const
 
 export type PlayerScalarFieldEnum = (typeof PlayerScalarFieldEnum)[keyof typeof PlayerScalarFieldEnum]
+
+
+export const PlayerReviewScalarFieldEnum = {
+  id: 'id',
+  playerId: 'playerId',
+  reviewerKey: 'reviewerKey',
+  rating: 'rating',
+  comment: 'comment',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlayerReviewScalarFieldEnum = (typeof PlayerReviewScalarFieldEnum)[keyof typeof PlayerReviewScalarFieldEnum]
 
 
 export const TeamScalarFieldEnum = {
@@ -506,6 +520,16 @@ export const PlayerOrderByRelevanceFieldEnum = {
 } as const
 
 export type PlayerOrderByRelevanceFieldEnum = (typeof PlayerOrderByRelevanceFieldEnum)[keyof typeof PlayerOrderByRelevanceFieldEnum]
+
+
+export const PlayerReviewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  playerId: 'playerId',
+  reviewerKey: 'reviewerKey',
+  comment: 'comment'
+} as const
+
+export type PlayerReviewOrderByRelevanceFieldEnum = (typeof PlayerReviewOrderByRelevanceFieldEnum)[keyof typeof PlayerReviewOrderByRelevanceFieldEnum]
 
 
 export const TeamOrderByRelevanceFieldEnum = {

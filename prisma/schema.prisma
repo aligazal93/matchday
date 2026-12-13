@@ -156,6 +156,7 @@ model Player {
   events             MatchEvent[]
   statistics         PlayerStatistics?
   ratings            PlayerRating[]
+  reviewsReceived    PlayerReview[]
   awards             Award[]
   suspensions        Suspension[]
   penalties          Penalty[]
@@ -167,6 +168,20 @@ model Player {
   updatedAt          DateTime             @updatedAt
 
   @@index([preferredPosition, isAvailable])
+}
+
+model PlayerReview {
+  id          String   @id @default(cuid())
+  playerId    String
+  reviewerKey String   @db.Char(64)
+  rating      Int
+  comment     String?  @db.Text
+  player      Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([playerId, reviewerKey])
+  @@index([playerId, updatedAt])
 }
 
 model Team {

@@ -15,7 +15,7 @@ export default function Home() {
             <p className="text-xs font-bold tracking-[0.28em] text-emerald-400">LIFA</p>
             <h1 className="text-xl font-black"> مباراة الساحر و كـوتو </h1>
           </div>
-          <div className="flex items-center gap-3"><Link href="/login" className="rounded-full bg-emerald-400 px-4 py-2 text-xs font-black text-[#07100d]">دخول اللاعبين</Link><span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs text-emerald-200">2027</span></div>
+          <div className="flex items-center gap-2 sm:gap-3"><Link href="/players" className="rounded-full border border-white/10 px-4 py-2 text-xs font-bold transition hover:border-emerald-400/40">اللاعبون</Link><Link href="/login" className="rounded-full bg-emerald-400 px-4 py-2 text-xs font-black text-[#07100d]">دخول اللاعبين</Link><span className="hidden rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-xs text-emerald-200 sm:inline">2027</span></div>
         </header>
 
         <section className="grid flex-1 items-center gap-12 py-14 lg:grid-cols-[1.1fr_.9fr]">

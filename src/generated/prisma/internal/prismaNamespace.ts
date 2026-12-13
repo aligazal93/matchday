@@ -399,6 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Player: 'Player',
+  PlayerReview: 'PlayerReview',
   Team: 'Team',
   Captain: 'Captain',
   Match: 'Match',
@@ -435,7 +436,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "player" | "team" | "captain" | "match" | "booking" | "matchLineup" | "matchPlayerStats" | "matchEvent" | "playerStatistics" | "playerRating" | "award" | "suspension" | "penalty" | "disciplinaryRule" | "disciplinaryIncident" | "notification" | "telegramConnection" | "scheduledJob" | "aIDecision" | "auditLog" | "oTPVerification" | "systemSettings"
+    modelProps: "user" | "player" | "playerReview" | "team" | "captain" | "match" | "booking" | "matchLineup" | "matchPlayerStats" | "matchEvent" | "playerStatistics" | "playerRating" | "award" | "suspension" | "penalty" | "disciplinaryRule" | "disciplinaryIncident" | "notification" | "telegramConnection" | "scheduledJob" | "aIDecision" | "auditLog" | "oTPVerification" | "systemSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -568,6 +569,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PlayerCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PlayerCountAggregateOutputType> | number
+        }
+      }
+    }
+    PlayerReview: {
+      payload: Prisma.$PlayerReviewPayload<ExtArgs>
+      fields: Prisma.PlayerReviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PlayerReviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PlayerReviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload>
+        }
+        findFirst: {
+          args: Prisma.PlayerReviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PlayerReviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload>
+        }
+        findMany: {
+          args: Prisma.PlayerReviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload>[]
+        }
+        create: {
+          args: Prisma.PlayerReviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload>
+        }
+        createMany: {
+          args: Prisma.PlayerReviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PlayerReviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload>
+        }
+        update: {
+          args: Prisma.PlayerReviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.PlayerReviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PlayerReviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PlayerReviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlayerReviewPayload>
+        }
+        aggregate: {
+          args: Prisma.PlayerReviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlayerReview>
+        }
+        groupBy: {
+          args: Prisma.PlayerReviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlayerReviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PlayerReviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlayerReviewCountAggregateOutputType> | number
         }
       }
     }
@@ -2026,6 +2093,19 @@ export const PlayerScalarFieldEnum = {
 export type PlayerScalarFieldEnum = (typeof PlayerScalarFieldEnum)[keyof typeof PlayerScalarFieldEnum]
 
 
+export const PlayerReviewScalarFieldEnum = {
+  id: 'id',
+  playerId: 'playerId',
+  reviewerKey: 'reviewerKey',
+  rating: 'rating',
+  comment: 'comment',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlayerReviewScalarFieldEnum = (typeof PlayerReviewScalarFieldEnum)[keyof typeof PlayerReviewScalarFieldEnum]
+
+
 export const TeamScalarFieldEnum = {
   id: 'id',
   code: 'code',
@@ -2410,6 +2490,16 @@ export const PlayerOrderByRelevanceFieldEnum = {
 } as const
 
 export type PlayerOrderByRelevanceFieldEnum = (typeof PlayerOrderByRelevanceFieldEnum)[keyof typeof PlayerOrderByRelevanceFieldEnum]
+
+
+export const PlayerReviewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  playerId: 'playerId',
+  reviewerKey: 'reviewerKey',
+  comment: 'comment'
+} as const
+
+export type PlayerReviewOrderByRelevanceFieldEnum = (typeof PlayerReviewOrderByRelevanceFieldEnum)[keyof typeof PlayerReviewOrderByRelevanceFieldEnum]
 
 
 export const TeamOrderByRelevanceFieldEnum = {
@@ -2972,6 +3062,7 @@ export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaC
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   player?: Prisma.PlayerOmit
+  playerReview?: Prisma.PlayerReviewOmit
   team?: Prisma.TeamOmit
   captain?: Prisma.CaptainOmit
   match?: Prisma.MatchOmit

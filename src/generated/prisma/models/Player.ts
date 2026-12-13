@@ -280,6 +280,7 @@ export type PlayerWhereInput = {
   events?: Prisma.MatchEventListRelationFilter
   statistics?: Prisma.XOR<Prisma.PlayerStatisticsNullableScalarRelationFilter, Prisma.PlayerStatisticsWhereInput> | null
   ratings?: Prisma.PlayerRatingListRelationFilter
+  reviewsReceived?: Prisma.PlayerReviewListRelationFilter
   awards?: Prisma.AwardListRelationFilter
   suspensions?: Prisma.SuspensionListRelationFilter
   penalties?: Prisma.PenaltyListRelationFilter
@@ -310,6 +311,7 @@ export type PlayerOrderByWithRelationInput = {
   events?: Prisma.MatchEventOrderByRelationAggregateInput
   statistics?: Prisma.PlayerStatisticsOrderByWithRelationInput
   ratings?: Prisma.PlayerRatingOrderByRelationAggregateInput
+  reviewsReceived?: Prisma.PlayerReviewOrderByRelationAggregateInput
   awards?: Prisma.AwardOrderByRelationAggregateInput
   suspensions?: Prisma.SuspensionOrderByRelationAggregateInput
   penalties?: Prisma.PenaltyOrderByRelationAggregateInput
@@ -344,6 +346,7 @@ export type PlayerWhereUniqueInput = Prisma.AtLeast<{
   events?: Prisma.MatchEventListRelationFilter
   statistics?: Prisma.XOR<Prisma.PlayerStatisticsNullableScalarRelationFilter, Prisma.PlayerStatisticsWhereInput> | null
   ratings?: Prisma.PlayerRatingListRelationFilter
+  reviewsReceived?: Prisma.PlayerReviewListRelationFilter
   awards?: Prisma.AwardListRelationFilter
   suspensions?: Prisma.SuspensionListRelationFilter
   penalties?: Prisma.PenaltyListRelationFilter
@@ -411,6 +414,7 @@ export type PlayerCreateInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -440,6 +444,7 @@ export type PlayerUncheckedCreateInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -469,6 +474,7 @@ export type PlayerUpdateInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -498,6 +504,7 @@ export type PlayerUncheckedUpdateInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -670,6 +677,20 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type PlayerCreateNestedOneWithoutReviewsReceivedInput = {
+  create?: Prisma.XOR<Prisma.PlayerCreateWithoutReviewsReceivedInput, Prisma.PlayerUncheckedCreateWithoutReviewsReceivedInput>
+  connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutReviewsReceivedInput
+  connect?: Prisma.PlayerWhereUniqueInput
+}
+
+export type PlayerUpdateOneRequiredWithoutReviewsReceivedNestedInput = {
+  create?: Prisma.XOR<Prisma.PlayerCreateWithoutReviewsReceivedInput, Prisma.PlayerUncheckedCreateWithoutReviewsReceivedInput>
+  connectOrCreate?: Prisma.PlayerCreateOrConnectWithoutReviewsReceivedInput
+  upsert?: Prisma.PlayerUpsertWithoutReviewsReceivedInput
+  connect?: Prisma.PlayerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PlayerUpdateToOneWithWhereWithoutReviewsReceivedInput, Prisma.PlayerUpdateWithoutReviewsReceivedInput>, Prisma.PlayerUncheckedUpdateWithoutReviewsReceivedInput>
 }
 
 export type PlayerCreateNestedOneWithoutCaptainInput = {
@@ -893,6 +914,7 @@ export type PlayerCreateWithoutUserInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -921,6 +943,7 @@ export type PlayerUncheckedCreateWithoutUserInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -965,6 +988,7 @@ export type PlayerUpdateWithoutUserInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -976,6 +1000,139 @@ export type PlayerUpdateWithoutUserInput = {
 
 export type PlayerUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredPosition?: Prisma.EnumPlayerPositionFieldUpdateOperationsInput | $Enums.PlayerPosition
+  secondaryPosition?: Prisma.NullableEnumPlayerPositionFieldUpdateOperationsInput | $Enums.PlayerPosition | null
+  shirtNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  captain?: Prisma.CaptainUncheckedUpdateOneWithoutPlayerNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutPlayerNestedInput
+  lineups?: Prisma.MatchLineupUncheckedUpdateManyWithoutPlayerNestedInput
+  matchStats?: Prisma.MatchPlayerStatsUncheckedUpdateManyWithoutPlayerNestedInput
+  events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
+  statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
+  ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
+  awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
+  suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
+  penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
+  incidents?: Prisma.DisciplinaryIncidentUncheckedUpdateManyWithoutPlayerNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutPlayerNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedUpdateOneWithoutPlayerNestedInput
+  aiDecisions?: Prisma.AIDecisionUncheckedUpdateManyWithoutSubjectPlayerNestedInput
+}
+
+export type PlayerCreateWithoutReviewsReceivedInput = {
+  id?: string
+  slug: string
+  fullName: string
+  nickname: string
+  imageUrl?: string | null
+  preferredPosition: $Enums.PlayerPosition
+  secondaryPosition?: $Enums.PlayerPosition | null
+  shirtNumber: number
+  isAvailable?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutPlayerInput
+  captain?: Prisma.CaptainCreateNestedOneWithoutPlayerInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutPlayerInput
+  lineups?: Prisma.MatchLineupCreateNestedManyWithoutPlayerInput
+  matchStats?: Prisma.MatchPlayerStatsCreateNestedManyWithoutPlayerInput
+  events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
+  statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
+  ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
+  suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
+  penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
+  incidents?: Prisma.DisciplinaryIncidentCreateNestedManyWithoutPlayerInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutPlayerInput
+  telegramConnection?: Prisma.TelegramConnectionCreateNestedOneWithoutPlayerInput
+  aiDecisions?: Prisma.AIDecisionCreateNestedManyWithoutSubjectPlayerInput
+}
+
+export type PlayerUncheckedCreateWithoutReviewsReceivedInput = {
+  id?: string
+  userId: string
+  slug: string
+  fullName: string
+  nickname: string
+  imageUrl?: string | null
+  preferredPosition: $Enums.PlayerPosition
+  secondaryPosition?: $Enums.PlayerPosition | null
+  shirtNumber: number
+  isAvailable?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  captain?: Prisma.CaptainUncheckedCreateNestedOneWithoutPlayerInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutPlayerInput
+  lineups?: Prisma.MatchLineupUncheckedCreateNestedManyWithoutPlayerInput
+  matchStats?: Prisma.MatchPlayerStatsUncheckedCreateNestedManyWithoutPlayerInput
+  events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
+  statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
+  ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
+  suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
+  penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
+  incidents?: Prisma.DisciplinaryIncidentUncheckedCreateNestedManyWithoutPlayerInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutPlayerInput
+  telegramConnection?: Prisma.TelegramConnectionUncheckedCreateNestedOneWithoutPlayerInput
+  aiDecisions?: Prisma.AIDecisionUncheckedCreateNestedManyWithoutSubjectPlayerInput
+}
+
+export type PlayerCreateOrConnectWithoutReviewsReceivedInput = {
+  where: Prisma.PlayerWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlayerCreateWithoutReviewsReceivedInput, Prisma.PlayerUncheckedCreateWithoutReviewsReceivedInput>
+}
+
+export type PlayerUpsertWithoutReviewsReceivedInput = {
+  update: Prisma.XOR<Prisma.PlayerUpdateWithoutReviewsReceivedInput, Prisma.PlayerUncheckedUpdateWithoutReviewsReceivedInput>
+  create: Prisma.XOR<Prisma.PlayerCreateWithoutReviewsReceivedInput, Prisma.PlayerUncheckedCreateWithoutReviewsReceivedInput>
+  where?: Prisma.PlayerWhereInput
+}
+
+export type PlayerUpdateToOneWithWhereWithoutReviewsReceivedInput = {
+  where?: Prisma.PlayerWhereInput
+  data: Prisma.XOR<Prisma.PlayerUpdateWithoutReviewsReceivedInput, Prisma.PlayerUncheckedUpdateWithoutReviewsReceivedInput>
+}
+
+export type PlayerUpdateWithoutReviewsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  nickname?: Prisma.StringFieldUpdateOperationsInput | string
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredPosition?: Prisma.EnumPlayerPositionFieldUpdateOperationsInput | $Enums.PlayerPosition
+  secondaryPosition?: Prisma.NullableEnumPlayerPositionFieldUpdateOperationsInput | $Enums.PlayerPosition | null
+  shirtNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  isAvailable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutPlayerNestedInput
+  captain?: Prisma.CaptainUpdateOneWithoutPlayerNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutPlayerNestedInput
+  lineups?: Prisma.MatchLineupUpdateManyWithoutPlayerNestedInput
+  matchStats?: Prisma.MatchPlayerStatsUpdateManyWithoutPlayerNestedInput
+  events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
+  statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
+  ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
+  suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
+  penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
+  incidents?: Prisma.DisciplinaryIncidentUpdateManyWithoutPlayerNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutPlayerNestedInput
+  telegramConnection?: Prisma.TelegramConnectionUpdateOneWithoutPlayerNestedInput
+  aiDecisions?: Prisma.AIDecisionUpdateManyWithoutSubjectPlayerNestedInput
+}
+
+export type PlayerUncheckedUpdateWithoutReviewsReceivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   nickname?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1021,6 +1178,7 @@ export type PlayerCreateWithoutCaptainInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -1049,6 +1207,7 @@ export type PlayerUncheckedCreateWithoutCaptainInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -1093,6 +1252,7 @@ export type PlayerUpdateWithoutCaptainInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -1121,6 +1281,7 @@ export type PlayerUncheckedUpdateWithoutCaptainInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -1149,6 +1310,7 @@ export type PlayerCreateWithoutBookingsInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -1177,6 +1339,7 @@ export type PlayerUncheckedCreateWithoutBookingsInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -1221,6 +1384,7 @@ export type PlayerUpdateWithoutBookingsInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -1249,6 +1413,7 @@ export type PlayerUncheckedUpdateWithoutBookingsInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -1277,6 +1442,7 @@ export type PlayerCreateWithoutLineupsInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -1305,6 +1471,7 @@ export type PlayerUncheckedCreateWithoutLineupsInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -1349,6 +1516,7 @@ export type PlayerUpdateWithoutLineupsInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -1377,6 +1545,7 @@ export type PlayerUncheckedUpdateWithoutLineupsInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -1405,6 +1574,7 @@ export type PlayerCreateWithoutMatchStatsInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -1433,6 +1603,7 @@ export type PlayerUncheckedCreateWithoutMatchStatsInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -1477,6 +1648,7 @@ export type PlayerUpdateWithoutMatchStatsInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -1505,6 +1677,7 @@ export type PlayerUncheckedUpdateWithoutMatchStatsInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -1533,6 +1706,7 @@ export type PlayerCreateWithoutEventsInput = {
   matchStats?: Prisma.MatchPlayerStatsCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -1561,6 +1735,7 @@ export type PlayerUncheckedCreateWithoutEventsInput = {
   matchStats?: Prisma.MatchPlayerStatsUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -1605,6 +1780,7 @@ export type PlayerUpdateWithoutEventsInput = {
   matchStats?: Prisma.MatchPlayerStatsUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -1633,6 +1809,7 @@ export type PlayerUncheckedUpdateWithoutEventsInput = {
   matchStats?: Prisma.MatchPlayerStatsUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -1661,6 +1838,7 @@ export type PlayerCreateWithoutStatisticsInput = {
   matchStats?: Prisma.MatchPlayerStatsCreateNestedManyWithoutPlayerInput
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -1689,6 +1867,7 @@ export type PlayerUncheckedCreateWithoutStatisticsInput = {
   matchStats?: Prisma.MatchPlayerStatsUncheckedCreateNestedManyWithoutPlayerInput
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -1733,6 +1912,7 @@ export type PlayerUpdateWithoutStatisticsInput = {
   matchStats?: Prisma.MatchPlayerStatsUpdateManyWithoutPlayerNestedInput
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -1761,6 +1941,7 @@ export type PlayerUncheckedUpdateWithoutStatisticsInput = {
   matchStats?: Prisma.MatchPlayerStatsUncheckedUpdateManyWithoutPlayerNestedInput
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -1789,6 +1970,7 @@ export type PlayerCreateWithoutRatingsInput = {
   matchStats?: Prisma.MatchPlayerStatsCreateNestedManyWithoutPlayerInput
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -1817,6 +1999,7 @@ export type PlayerUncheckedCreateWithoutRatingsInput = {
   matchStats?: Prisma.MatchPlayerStatsUncheckedCreateNestedManyWithoutPlayerInput
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -1861,6 +2044,7 @@ export type PlayerUpdateWithoutRatingsInput = {
   matchStats?: Prisma.MatchPlayerStatsUpdateManyWithoutPlayerNestedInput
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -1889,6 +2073,7 @@ export type PlayerUncheckedUpdateWithoutRatingsInput = {
   matchStats?: Prisma.MatchPlayerStatsUncheckedUpdateManyWithoutPlayerNestedInput
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -1918,6 +2103,7 @@ export type PlayerCreateWithoutAwardsInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
   incidents?: Prisma.DisciplinaryIncidentCreateNestedManyWithoutPlayerInput
@@ -1946,6 +2132,7 @@ export type PlayerUncheckedCreateWithoutAwardsInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
   incidents?: Prisma.DisciplinaryIncidentUncheckedCreateNestedManyWithoutPlayerInput
@@ -1990,6 +2177,7 @@ export type PlayerUpdateWithoutAwardsInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
   incidents?: Prisma.DisciplinaryIncidentUpdateManyWithoutPlayerNestedInput
@@ -2018,6 +2206,7 @@ export type PlayerUncheckedUpdateWithoutAwardsInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
   incidents?: Prisma.DisciplinaryIncidentUncheckedUpdateManyWithoutPlayerNestedInput
@@ -2046,6 +2235,7 @@ export type PlayerCreateWithoutSuspensionsInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
   incidents?: Prisma.DisciplinaryIncidentCreateNestedManyWithoutPlayerInput
@@ -2074,6 +2264,7 @@ export type PlayerUncheckedCreateWithoutSuspensionsInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
   incidents?: Prisma.DisciplinaryIncidentUncheckedCreateNestedManyWithoutPlayerInput
@@ -2118,6 +2309,7 @@ export type PlayerUpdateWithoutSuspensionsInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
   incidents?: Prisma.DisciplinaryIncidentUpdateManyWithoutPlayerNestedInput
@@ -2146,6 +2338,7 @@ export type PlayerUncheckedUpdateWithoutSuspensionsInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
   incidents?: Prisma.DisciplinaryIncidentUncheckedUpdateManyWithoutPlayerNestedInput
@@ -2174,6 +2367,7 @@ export type PlayerCreateWithoutPenaltiesInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   incidents?: Prisma.DisciplinaryIncidentCreateNestedManyWithoutPlayerInput
@@ -2202,6 +2396,7 @@ export type PlayerUncheckedCreateWithoutPenaltiesInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   incidents?: Prisma.DisciplinaryIncidentUncheckedCreateNestedManyWithoutPlayerInput
@@ -2246,6 +2441,7 @@ export type PlayerUpdateWithoutPenaltiesInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   incidents?: Prisma.DisciplinaryIncidentUpdateManyWithoutPlayerNestedInput
@@ -2274,6 +2470,7 @@ export type PlayerUncheckedUpdateWithoutPenaltiesInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   incidents?: Prisma.DisciplinaryIncidentUncheckedUpdateManyWithoutPlayerNestedInput
@@ -2302,6 +2499,7 @@ export type PlayerCreateWithoutIncidentsInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -2330,6 +2528,7 @@ export type PlayerUncheckedCreateWithoutIncidentsInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -2374,6 +2573,7 @@ export type PlayerUpdateWithoutIncidentsInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -2402,6 +2602,7 @@ export type PlayerUncheckedUpdateWithoutIncidentsInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -2430,6 +2631,7 @@ export type PlayerCreateWithoutNotificationsInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -2458,6 +2660,7 @@ export type PlayerUncheckedCreateWithoutNotificationsInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -2502,6 +2705,7 @@ export type PlayerUpdateWithoutNotificationsInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -2530,6 +2734,7 @@ export type PlayerUncheckedUpdateWithoutNotificationsInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -2558,6 +2763,7 @@ export type PlayerCreateWithoutTelegramConnectionInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -2586,6 +2792,7 @@ export type PlayerUncheckedCreateWithoutTelegramConnectionInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -2630,6 +2837,7 @@ export type PlayerUpdateWithoutTelegramConnectionInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -2658,6 +2866,7 @@ export type PlayerUncheckedUpdateWithoutTelegramConnectionInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -2686,6 +2895,7 @@ export type PlayerCreateWithoutAiDecisionsInput = {
   events?: Prisma.MatchEventCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyCreateNestedManyWithoutPlayerInput
@@ -2714,6 +2924,7 @@ export type PlayerUncheckedCreateWithoutAiDecisionsInput = {
   events?: Prisma.MatchEventUncheckedCreateNestedManyWithoutPlayerInput
   statistics?: Prisma.PlayerStatisticsUncheckedCreateNestedOneWithoutPlayerInput
   ratings?: Prisma.PlayerRatingUncheckedCreateNestedManyWithoutPlayerInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedCreateNestedManyWithoutPlayerInput
   awards?: Prisma.AwardUncheckedCreateNestedManyWithoutPlayerInput
   suspensions?: Prisma.SuspensionUncheckedCreateNestedManyWithoutPlayerInput
   penalties?: Prisma.PenaltyUncheckedCreateNestedManyWithoutPlayerInput
@@ -2758,6 +2969,7 @@ export type PlayerUpdateWithoutAiDecisionsInput = {
   events?: Prisma.MatchEventUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUpdateManyWithoutPlayerNestedInput
@@ -2786,6 +2998,7 @@ export type PlayerUncheckedUpdateWithoutAiDecisionsInput = {
   events?: Prisma.MatchEventUncheckedUpdateManyWithoutPlayerNestedInput
   statistics?: Prisma.PlayerStatisticsUncheckedUpdateOneWithoutPlayerNestedInput
   ratings?: Prisma.PlayerRatingUncheckedUpdateManyWithoutPlayerNestedInput
+  reviewsReceived?: Prisma.PlayerReviewUncheckedUpdateManyWithoutPlayerNestedInput
   awards?: Prisma.AwardUncheckedUpdateManyWithoutPlayerNestedInput
   suspensions?: Prisma.SuspensionUncheckedUpdateManyWithoutPlayerNestedInput
   penalties?: Prisma.PenaltyUncheckedUpdateManyWithoutPlayerNestedInput
@@ -2805,6 +3018,7 @@ export type PlayerCountOutputType = {
   matchStats: number
   events: number
   ratings: number
+  reviewsReceived: number
   awards: number
   suspensions: number
   penalties: number
@@ -2819,6 +3033,7 @@ export type PlayerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   matchStats?: boolean | PlayerCountOutputTypeCountMatchStatsArgs
   events?: boolean | PlayerCountOutputTypeCountEventsArgs
   ratings?: boolean | PlayerCountOutputTypeCountRatingsArgs
+  reviewsReceived?: boolean | PlayerCountOutputTypeCountReviewsReceivedArgs
   awards?: boolean | PlayerCountOutputTypeCountAwardsArgs
   suspensions?: boolean | PlayerCountOutputTypeCountSuspensionsArgs
   penalties?: boolean | PlayerCountOutputTypeCountPenaltiesArgs
@@ -2870,6 +3085,13 @@ export type PlayerCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.E
  */
 export type PlayerCountOutputTypeCountRatingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.PlayerRatingWhereInput
+}
+
+/**
+ * PlayerCountOutputType without action
+ */
+export type PlayerCountOutputTypeCountReviewsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlayerReviewWhereInput
 }
 
 /**
@@ -2936,6 +3158,7 @@ export type PlayerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   events?: boolean | Prisma.Player$eventsArgs<ExtArgs>
   statistics?: boolean | Prisma.Player$statisticsArgs<ExtArgs>
   ratings?: boolean | Prisma.Player$ratingsArgs<ExtArgs>
+  reviewsReceived?: boolean | Prisma.Player$reviewsReceivedArgs<ExtArgs>
   awards?: boolean | Prisma.Player$awardsArgs<ExtArgs>
   suspensions?: boolean | Prisma.Player$suspensionsArgs<ExtArgs>
   penalties?: boolean | Prisma.Player$penaltiesArgs<ExtArgs>
@@ -2973,6 +3196,7 @@ export type PlayerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   events?: boolean | Prisma.Player$eventsArgs<ExtArgs>
   statistics?: boolean | Prisma.Player$statisticsArgs<ExtArgs>
   ratings?: boolean | Prisma.Player$ratingsArgs<ExtArgs>
+  reviewsReceived?: boolean | Prisma.Player$reviewsReceivedArgs<ExtArgs>
   awards?: boolean | Prisma.Player$awardsArgs<ExtArgs>
   suspensions?: boolean | Prisma.Player$suspensionsArgs<ExtArgs>
   penalties?: boolean | Prisma.Player$penaltiesArgs<ExtArgs>
@@ -2994,6 +3218,7 @@ export type $PlayerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     events: Prisma.$MatchEventPayload<ExtArgs>[]
     statistics: Prisma.$PlayerStatisticsPayload<ExtArgs> | null
     ratings: Prisma.$PlayerRatingPayload<ExtArgs>[]
+    reviewsReceived: Prisma.$PlayerReviewPayload<ExtArgs>[]
     awards: Prisma.$AwardPayload<ExtArgs>[]
     suspensions: Prisma.$SuspensionPayload<ExtArgs>[]
     penalties: Prisma.$PenaltyPayload<ExtArgs>[]
@@ -3363,6 +3588,7 @@ export interface Prisma__PlayerClient<T, Null = never, ExtArgs extends runtime.T
   events<T extends Prisma.Player$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MatchEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   statistics<T extends Prisma.Player$statisticsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$statisticsArgs<ExtArgs>>): Prisma.Prisma__PlayerStatisticsClient<runtime.Types.Result.GetResult<Prisma.$PlayerStatisticsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ratings<T extends Prisma.Player$ratingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$ratingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlayerRatingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewsReceived<T extends Prisma.Player$reviewsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$reviewsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlayerReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   awards<T extends Prisma.Player$awardsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$awardsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AwardPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   suspensions<T extends Prisma.Player$suspensionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$suspensionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SuspensionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   penalties<T extends Prisma.Player$penaltiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Player$penaltiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PenaltyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3914,6 +4140,30 @@ export type Player$ratingsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.PlayerRatingScalarFieldEnum | Prisma.PlayerRatingScalarFieldEnum[]
+}
+
+/**
+ * Player.reviewsReceived
+ */
+export type Player$reviewsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlayerReview
+   */
+  select?: Prisma.PlayerReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlayerReview
+   */
+  omit?: Prisma.PlayerReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlayerReviewInclude<ExtArgs> | null
+  where?: Prisma.PlayerReviewWhereInput
+  orderBy?: Prisma.PlayerReviewOrderByWithRelationInput | Prisma.PlayerReviewOrderByWithRelationInput[]
+  cursor?: Prisma.PlayerReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlayerReviewScalarFieldEnum | Prisma.PlayerReviewScalarFieldEnum[]
 }
 
 /**

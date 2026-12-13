@@ -28,6 +28,11 @@ export type User = Prisma.UserModel
  */
 export type Player = Prisma.PlayerModel
 /**
+ * Model PlayerReview
+ * 
+ */
+export type PlayerReview = Prisma.PlayerReviewModel
+/**
  * Model Team
  * 
  */
