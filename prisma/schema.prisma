@@ -1,0 +1,526 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum UserRole {
+  PLAYER
+  SUPER_ADMIN
+}
+
+enum PlayerPosition {
+  GOALKEEPER
+  DEFENDER
+  MIDFIELDER
+  FORWARD
+}
+
+enum MatchStatus {
+  SCHEDULED
+  BOOKING_OPEN
+  BOOKING_FULL
+  BOOKING_CLOSED
+  LINEUPS_PUBLISHED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  POSTPONED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  WAITING_LIST
+  CANCELLED
+}
+
+enum TeamCode {
+  EL_SAHER
+  KOTO
+}
+
+enum EventType {
+  GOAL
+  ASSIST
+  YELLOW_CARD
+  RED_CARD
+  OWN_GOAL
+  CLEAN_SHEET
+  INCIDENT
+}
+
+enum AwardType {
+  MAN_OF_THE_MATCH
+  MONTHLY_BEST
+  SEASON_BEST
+}
+
+enum SuspensionType {
+  MATCHES
+  TEMPORARY
+}
+
+enum PenaltyStatus {
+  PENDING
+  ACTIVE
+  PAID
+  WAIVED
+}
+
+enum IncidentStatus {
+  DOCUMENTED
+  UNDER_REVIEW
+  ENFORCED
+  DISMISSED
+}
+
+enum NotificationType {
+  BOOKING
+  MATCH
+  RESULT
+  AWARD
+  DISCIPLINARY
+  SYSTEM
+}
+
+enum DeliveryStatus {
+  PENDING
+  PROCESSING
+  SENT
+  FAILED
+  SKIPPED
+}
+
+enum JobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum AIKind {
+  TEAM_ASSIGNMENT
+  MATCH_PREDICTION
+  PLAYER_RATING
+  MAN_OF_THE_MATCH
+  MONTHLY_AWARD
+  PERFORMANCE_REPORT
+  DISCIPLINARY_RECOMMENDATION
+  ANNOUNCEMENT
+}
+
+enum DecisionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum OTPPurpose {
+  LOGIN
+  REGISTRATION
+  PHONE_CHANGE
+}
+
+model User {
+  id           String      @id @default(cuid())
+  phone        String      @unique @db.VarChar(20)
+  role         UserRole    @default(PLAYER)
+  isActive     Boolean     @default(true)
+  player       Player?
+  otpRequests  OTPVerification[]
+  auditLogs    AuditLog[]  @relation("AuditActor")
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model Player {
+  id                 String              @id @default(cuid())
+  userId             String              @unique
+  slug               String              @unique @db.VarChar(80)
+  fullName           String              @db.VarChar(120)
+  nickname           String              @db.VarChar(60)
+  imageUrl           String?             @db.VarChar(500)
+  preferredPosition  PlayerPosition
+  secondaryPosition  PlayerPosition?
+  shirtNumber        Int
+  isAvailable        Boolean             @default(true)
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  captain            Captain?
+  bookings           Booking[]
+  lineups            MatchLineup[]
+  matchStats         MatchPlayerStats[]
+  events             MatchEvent[]
+  statistics         PlayerStatistics?
+  ratings            PlayerRating[]
+  awards             Award[]
+  suspensions        Suspension[]
+  penalties          Penalty[]
+  incidents          DisciplinaryIncident[]
+  notifications      Notification[]
+  telegramConnection TelegramConnection?
+  aiDecisions        AIDecision[]         @relation("DecisionPlayer")
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  @@index([preferredPosition, isAvailable])
+}
+
+model Team {
+  id          String        @id @default(cuid())
+  code        TeamCode      @unique
+  nameAr      String        @unique @db.VarChar(80)
+  nameEn      String        @db.VarChar(80)
+  primaryHex  String        @db.Char(7)
+  captain     Captain?
+  lineups     MatchLineup[]
+  homeMatches Match[]       @relation("HomeTeam")
+  awayMatches Match[]       @relation("AwayTeam")
+  awards      Award[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Captain {
+  id        String   @id @default(cuid())
+  playerId  String   @unique
+  teamId    String   @unique
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  team      Team     @relation(fields: [teamId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+}
+
+model Match {
+  id               String             @id @default(cuid())
+  publicId         String             @unique @default(cuid())
+  startsAt         DateTime
+  expectedEndsAt   DateTime
+  actualEndedAt    DateTime?
+  bookingOpensAt   DateTime
+  bookingClosesAt  DateTime?
+  stadiumName      String             @db.VarChar(120)
+  stadiumLocation  String?            @db.VarChar(255)
+  maxPlayers       Int
+  status           MatchStatus        @default(SCHEDULED)
+  homeTeamId       String
+  awayTeamId       String
+  homeScore        Int?
+  awayScore        Int?
+  statsVerifiedAt  DateTime?
+  resultPublishedAt DateTime?
+  homeTeam         Team               @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam         Team               @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  bookings         Booking[]
+  lineups          MatchLineup[]
+  playerStats      MatchPlayerStats[]
+  ratings          PlayerRating[]
+  events           MatchEvent[]
+  awards           Award[]
+  notifications    Notification[]
+  scheduledJobs    ScheduledJob[]
+  aiDecisions      AIDecision[]
+  incidents        DisciplinaryIncident[]
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  @@index([status, startsAt])
+  @@index([bookingOpensAt])
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  matchId     String
+  playerId    String
+  status      BookingStatus
+  queueNumber Int?
+  confirmedAt DateTime?
+  cancelledAt DateTime?
+  match       Match         @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  player      Player        @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([matchId, playerId])
+  @@unique([matchId, queueNumber])
+  @@index([matchId, status, createdAt])
+}
+
+model MatchLineup {
+  id        String   @id @default(cuid())
+  matchId   String
+  playerId  String
+  teamId    String
+  position  PlayerPosition
+  isStarter Boolean  @default(true)
+  match     Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  team      Team     @relation(fields: [teamId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@unique([matchId, playerId])
+  @@index([matchId, teamId])
+}
+
+model MatchPlayerStats {
+  id                    String   @id @default(cuid())
+  matchId               String
+  playerId              String
+  goals                  Int      @default(0)
+  assists                Int      @default(0)
+  ownGoals               Int      @default(0)
+  yellowCards            Int      @default(0)
+  redCards               Int      @default(0)
+  cleanSheet             Boolean  @default(false)
+  defensiveContributions Int?
+  minutesPlayed          Int?
+  verifiedAt             DateTime?
+  match                  Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  player                 Player   @relation(fields: [playerId], references: [id], onDelete: Restrict)
+
+  @@unique([matchId, playerId])
+}
+
+model MatchEvent {
+  id        String    @id @default(cuid())
+  matchId   String
+  playerId  String?
+  type      EventType
+  minute    Int?
+  details   Json?
+  sourceRef String?   @unique
+  verified  Boolean   @default(false)
+  match     Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  player    Player?   @relation(fields: [playerId], references: [id], onDelete: SetNull)
+  createdAt DateTime  @default(now())
+
+  @@index([matchId, type])
+}
+
+model PlayerStatistics {
+  id             String   @id @default(cuid())
+  playerId       String   @unique
+  appearances    Int      @default(0)
+  wins           Int      @default(0)
+  draws          Int      @default(0)
+  losses         Int      @default(0)
+  goals          Int      @default(0)
+  assists        Int      @default(0)
+  cleanSheets    Int      @default(0)
+  motmAwards     Int      @default(0)
+  yellowCards    Int      @default(0)
+  redCards       Int      @default(0)
+  currentStreak  Int      @default(0)
+  averageRating  Decimal  @default(0) @db.Decimal(4, 2)
+  version        Int      @default(0)
+  player         Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  updatedAt      DateTime @updatedAt
+}
+
+model PlayerRating {
+  id         String    @id @default(cuid())
+  playerId   String
+  matchId    String?
+  rating     Decimal   @db.Decimal(4, 2)
+  explanation String?  @db.Text
+  decisionId String?
+  player     Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  match      Match?    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  decision   AIDecision? @relation(fields: [decisionId], references: [id], onDelete: SetNull)
+  createdAt  DateTime  @default(now())
+
+  @@unique([playerId, matchId])
+  @@index([rating])
+}
+
+model Award {
+  id         String    @id @default(cuid())
+  type       AwardType
+  playerId   String
+  matchId    String?
+  teamId     String?
+  periodKey  String?   @db.VarChar(20)
+  decisionId String    @unique
+  player     Player    @relation(fields: [playerId], references: [id], onDelete: Restrict)
+  match      Match?    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  team       Team?     @relation(fields: [teamId], references: [id], onDelete: SetNull)
+  decision   AIDecision @relation(fields: [decisionId], references: [id], onDelete: Restrict)
+  createdAt  DateTime  @default(now())
+
+  @@unique([type, matchId])
+  @@unique([type, periodKey])
+}
+
+model Suspension {
+  id               String         @id @default(cuid())
+  playerId         String
+  type             SuspensionType
+  startsAt         DateTime
+  endsAt           DateTime?
+  remainingMatches Int?
+  reason           String         @db.Text
+  active           Boolean        @default(true)
+  player           Player         @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([playerId, active, startsAt, endsAt])
+}
+
+model Penalty {
+  id         String        @id @default(cuid())
+  playerId   String
+  amount     Decimal       @db.Decimal(10, 2)
+  currency   String        @default("EGP") @db.Char(3)
+  reason     String        @db.Text
+  status     PenaltyStatus @default(PENDING)
+  player     Player        @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+}
+
+model DisciplinaryRule {
+  id          String   @id @default(cuid())
+  code        String   @unique @db.VarChar(50)
+  titleAr     String   @db.VarChar(160)
+  description String   @db.Text
+  conditions  Json
+  consequences Json
+  active      Boolean  @default(true)
+  version     Int      @default(1)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model DisciplinaryIncident {
+  id          String         @id @default(cuid())
+  playerId    String
+  matchId     String?
+  status      IncidentStatus @default(DOCUMENTED)
+  description String         @db.Text
+  evidence    Json?
+  verifiedAt  DateTime?
+  player      Player         @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  match       Match?         @relation(fields: [matchId], references: [id], onDelete: SetNull)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model Notification {
+  id             String             @id @default(cuid())
+  playerId       String?
+  matchId        String?
+  type           NotificationType
+  title          String             @db.VarChar(160)
+  message        String             @db.Text
+  readAt         DateTime?
+  deliveryStatus DeliveryStatus     @default(PENDING)
+  scheduledAt    DateTime?
+  sentAt         DateTime?
+  idempotencyKey String             @unique @db.VarChar(191)
+  attempts       Int                @default(0)
+  lastError      String?            @db.Text
+  player         Player?            @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  match          Match?             @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  createdAt      DateTime           @default(now())
+  updatedAt      DateTime           @updatedAt
+
+  @@index([playerId, readAt])
+  @@index([deliveryStatus, scheduledAt])
+}
+
+model TelegramConnection {
+  id             String   @id @default(cuid())
+  playerId       String   @unique
+  chatId         String?  @unique @db.VarChar(32)
+  linkTokenHash  String?  @unique @db.Char(64)
+  linkExpiresAt  DateTime?
+  linkedAt       DateTime?
+  player         Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model ScheduledJob {
+  id             String    @id @default(cuid())
+  matchId        String?
+  type           String    @db.VarChar(80)
+  status         JobStatus @default(PENDING)
+  runAt          DateTime
+  idempotencyKey String    @unique @db.VarChar(191)
+  payload        Json
+  attempts       Int       @default(0)
+  lastError      String?   @db.Text
+  match          Match?    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, runAt])
+}
+
+model AIDecision {
+  id                  String         @id @default(cuid())
+  referenceId         String         @unique @default(cuid())
+  kind                AIKind
+  status              DecisionStatus @default(PENDING)
+  matchId             String?
+  subjectPlayerId     String?
+  model               String?        @db.VarChar(80)
+  inputSnapshot       Json
+  output              Json?
+  reasoningSummary    String?        @db.Text
+  supportingStatistics Json?
+  appliedRules        Json?
+  decidedAt           DateTime?
+  errorMessage        String?        @db.Text
+  match               Match?         @relation(fields: [matchId], references: [id], onDelete: SetNull)
+  subjectPlayer       Player?        @relation("DecisionPlayer", fields: [subjectPlayerId], references: [id], onDelete: SetNull)
+  awards              Award[]
+  ratings             PlayerRating[]
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  @@index([kind, status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String   @db.VarChar(100)
+  entityType String   @db.VarChar(80)
+  entityId   String?  @db.VarChar(191)
+  before     Json?
+  after      Json?
+  metadata   Json?
+  ipHash     String?  @db.Char(64)
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model OTPVerification {
+  id          String     @id @default(cuid())
+  userId      String?
+  phone       String     @db.VarChar(20)
+  purpose     OTPPurpose
+  codeHash    String     @db.Char(64)
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  attempts    Int        @default(0)
+  requestHash String?    @db.Char(64)
+  user        User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime   @default(now())
+
+  @@index([phone, purpose, expiresAt])
+}
+
+model SystemSettings {
+  id        String   @id @default("global")
+  timezone  String   @default("Africa/Cairo") @db.VarChar(50)
+  settings  Json
+  updatedAt DateTime @updatedAt
+}
